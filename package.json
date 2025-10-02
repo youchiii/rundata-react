@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently -n WEB,API -c green,blue \"npm:dev -w apps/web\" \"npm:dev -w apps/api\"",
+    "build": "npm -w apps/web run build && npm -w apps/api run build",
+    "start": "npm -w apps/api run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
